@@ -1,0 +1,226 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wrap{padding:1rem 0}
+.filter-row{display:flex;gap:8px;margin-bottom:1.5rem;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);cursor:pointer;font-size:12px;font-weight:500;color:var(--color-text-secondary);transition:all .15s}
+.filter-btn.on{color:var(--color-text-primary);border-color:var(--color-border-primary)}
+.filter-btn.f-teal.on{background:#E1F5EE;color:#085041;border-color:#1D9E75}
+.filter-btn.f-coral.on{background:#FAECE7;color:#712B13;border-color:#D85A30}
+.filter-btn.f-amber.on{background:#FAEEDA;color:#633806;border-color:#BA7517}
+.filter-btn.f-purple.on{background:#EEEDFE;color:#3C3489;border-color:#534AB7}
+.table-wrap{width:100%;border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead tr{background:var(--color-background-secondary)}
+th{padding:10px 14px;font-size:11px;font-weight:500;color:var(--color-text-secondary);text-align:left;border-bottom:0.5px solid var(--color-border-tertiary);letter-spacing:.04em}
+th:nth-child(1){width:16%}
+th:nth-child(2){width:14%}
+th:nth-child(3){width:22%}
+th:nth-child(4){width:25%}
+th:nth-child(5){width:23%}
+tr.row{background:var(--color-background-primary);transition:background .1s}
+tr.row:hover{background:var(--color-background-secondary)}
+tr.row:not(:last-child) td{border-bottom:0.5px solid var(--color-border-tertiary)}
+tr.row.hidden{display:none}
+td{padding:12px 14px;font-size:13px;color:var(--color-text-primary);vertical-align:top;line-height:1.5}
+.ref-name{font-weight:500;font-size:13px;color:var(--color-text-primary);margin-bottom:4px}
+.ref-industry{font-size:11px;color:var(--color-text-secondary)}
+.moment-pill{display:inline-block;font-size:10px;font-weight:500;padding:3px 8px;border-radius:20px;margin-bottom:6px}
+.pill-teal{background:#E1F5EE;color:#085041}
+.pill-coral{background:#FAECE7;color:#712B13}
+.pill-amber{background:#FAEEDA;color:#633806}
+.pill-purple{background:#EEEDFE;color:#3C3489}
+.insight-tag{font-weight:500;font-size:12px;color:var(--color-text-primary);margin-bottom:4px}
+.insight-body{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.apply-text{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.apply-em{font-size:12px;color:var(--color-text-primary);font-weight:500}
+.impact-pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:20px;margin:2px 2px 0 0}
+.ip-teal{background:#E1F5EE;color:#085041}
+.ip-coral{background:#FAECE7;color:#712B13}
+.ip-purple{background:#EEEDFE;color:#3C3489}
+.ip-amber{background:#FAEEDA;color:#633806}
+.evidence{font-size:11px;color:var(--color-text-tertiary);line-height:1.5;font-style:italic}
+</style>
+<div class="wrap">
+<div class="filter-row">
+  <span style="font-size:12px;color:var(--color-text-secondary);padding:6px 0;margin-right:4px">Filtrar por momento:</span>
+  <button class="filter-btn on" onclick="filter('all',this)">Todos</button>
+  <button class="filter-btn f-teal" onclick="filter('m1',this)">01 Descubrir</button>
+  <button class="filter-btn f-coral" onclick="filter('m2',this)">02 Elegir con consciencia</button>
+  <button class="filter-btn f-purple" onclick="filter('m3',this)">03 Mantener la claridad</button>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+  <tr>
+    <th>Referente</th>
+    <th>Momento del reto</th>
+    <th>Qué hace bien</th>
+    <th>Cómo aplica a Subsolar</th>
+    <th>Impacto esperado + evidencia</th>
+  </tr>
+</thead>
+<tbody>
+
+<tr class="row" data-moment="m1">
+  <td>
+    <div class="ref-name">Oscar Health</div>
+    <div class="ref-industry">Seguros de salud · EE.UU</div>
+  </td>
+  <td><span class="moment-pill pill-teal">01 Descubrir</span></td>
+  <td>
+    <div class="insight-tag">Perfil primero, datos después</div>
+    <div class="insight-body">El onboarding empieza con "¿qué te importa más?" antes de mostrar cualquier plan. El usuario se identifica con su necesidad antes de ver opciones.</div>
+  </td>
+  <td>
+    <div class="apply-em">3 preguntas sobre dolor cotidiano antes del formulario:</div>
+    <div class="apply-text">"¿Cuánto pagas ahora?", "¿Te ha afectado un apagón?", "¿Qué importa más: ahorrar o no quedarte sin luz?" → encaminan automáticamente al perfil correcto.</div>
+  </td>
+  <td>
+    <span class="impact-pill ip-teal">Reduce confusión en oferta</span>
+    <span class="impact-pill ip-teal">Activa Product-User Fit</span>
+    <div class="evidence" style="margin-top:6px">Validado: entrevista mamá ("si ellos van a hacer validaciones para hacerme una propuesta, sí") · protopersona Valeria</div>
+  </td>
+</tr>
+
+<tr class="row" data-moment="m1">
+  <td>
+    <div class="ref-name">Duolingo</div>
+    <div class="ref-industry">App educativa · Global</div>
+  </td>
+  <td><span class="moment-pill pill-teal">01 Descubrir</span></td>
+  <td>
+    <div class="insight-tag">Quiz de perfil automático</div>
+    <div class="insight-body">3 preguntas antes del registro — objetivo, nivel, tiempo disponible — configuran el plan automáticamente. El usuario elige conscientemente la renuncia de tiempo vs resultado.</div>
+  </td>
+  <td>
+    <div class="apply-em">El quiz de energía funciona igual:</div>
+    <div class="apply-text">Las respuestas del usuario mapean automáticamente a Resiliente, Optimizador, Pro Max o Green. Sin que el usuario tenga que entender los planes técnicamente.</div>
+  </td>
+  <td>
+    <span class="impact-pill ip-teal">Matching automático perfil-plan</span>
+    <span class="impact-pill ip-teal">Menos fricción en preventa</span>
+    <div class="evidence" style="margin-top:6px">Patrón en 5/5 entrevistas: todos necesitaban ser guiados, no elegir solos entre opciones técnicas</div>
+  </td>
+</tr>
+
+<tr class="row" data-moment="m2">
+  <td>
+    <div class="ref-name">Tesla Powerwall</div>
+    <div class="ref-industry">Energía + almacenamiento · Global</div>
+  </td>
+  <td><span class="moment-pill pill-coral">02 Elegir con consciencia</span></td>
+  <td>
+    <div class="insight-tag">Kilovatios → situaciones reales</div>
+    <div class="insight-body">Convierte especificaciones técnicas en aparatos y horas: "mantiene tu nevera, luces y router durante X horas". El usuario puede imaginar exactamente qué pasa en un apagón.</div>
+  </td>
+  <td>
+    <div class="apply-em">El simulador de cargas críticas:</div>
+    <div class="apply-text">"Con el plan Resiliente y tu AC encendido, tienes 8 horas de respaldo." El usuario selecciona sus aparatos críticos y ve cuánto dura cada plan. Tesla lo tiene — en el lugar equivocado. Subsolar lo necesita antes del contrato.</div>
+  </td>
+  <td>
+    <span class="impact-pill ip-coral">Alinea expectativa-realidad</span>
+    <span class="impact-pill ip-coral">Elimina frustración post-instalación</span>
+    <div class="evidence" style="margin-top:6px">Álvaro Osorio calculó solo y mal → casi rechaza. Valeria preguntó: "¿cuánto respaldo con el AC prendido?"</div>
+  </td>
+</tr>
+
+<tr class="row" data-moment="m2">
+  <td>
+    <div class="ref-name">Netflix · Mint Mobile</div>
+    <div class="ref-industry">Streaming · Telefonía · EE.UU</div>
+  </td>
+  <td><span class="moment-pill pill-coral">02 Elegir con consciencia</span></td>
+  <td>
+    <div class="insight-tag">Reversibilidad donde duele, no en los FAQs</div>
+    <div class="insight-body">Netflix pone "cancela cuando quieras" justo antes del clic de contratar. Mint Mobile separa la decisión de probar de la de comprometerse. La reversibilidad percibida vale más que la real.</div>
+  </td>
+  <td>
+    <div class="apply-em">Un solo mensaje en el momento de firmar:</div>
+    <div class="apply-text">"Puedes ajustar tu plan en los primeros 30 días sin costo." No en los términos y condiciones — en la pantalla donde el usuario está a punto de comprometerse.</div>
+  </td>
+  <td>
+    <span class="impact-pill ip-coral">Reduce miedo al compromiso</span>
+    <span class="impact-pill ip-coral">Aumenta conversión</span>
+    <div class="evidence" style="margin-top:6px">Valeria: "me detiene no poder salir si no quedo satisfecha" · Juan Camilo: "necesito saber qué pasa si cancelo"</div>
+  </td>
+</tr>
+
+<tr class="row" data-moment="m2">
+  <td>
+    <div class="ref-name">Clara · Creditas</div>
+    <div class="ref-industry">Fintech · LATAM (Colombia / Brasil)</div>
+  </td>
+  <td><span class="moment-pill pill-coral">02 Elegir con consciencia</span></td>
+  <td>
+    <div class="insight-tag">Contrato emocional antes del legal</div>
+    <div class="insight-body">Antes del PDF del contrato, muestran un resumen en lenguaje humano: "esto es lo que aceptas, esto obtienes, esto no incluye." El usuario latinoamericano no desconfía porque no entienda — desconfía cuando siente que le ocultan algo.</div>
+  </td>
+  <td>
+    <div class="apply-em">Una pantalla de confirmación consciente:</div>
+    <div class="apply-text">"Elegiste el plan Resiliente. Cuando se vaya la luz, tu casa funciona 8 horas. Tu ahorro mensual será menor que con el plan Optimizador. ¿Esto tiene sentido para ti?" → convierte la firma en decisión consciente.</div>
+  </td>
+  <td>
+    <span class="impact-pill ip-coral">La renuncia = elección, no sorpresa</span>
+    <span class="impact-pill ip-coral">Reduce churn post-instalación</span>
+    <div class="evidence" style="margin-top:6px">Alejandro Hijuelos: "no entiendo de qué se trata, debemos reunirnos" — recibió oferta PDF sin contexto previo</div>
+  </td>
+</tr>
+
+<tr class="row" data-moment="m3">
+  <td>
+    <div class="ref-name">Amazon</div>
+    <div class="ref-industry">E-commerce · Global</div>
+  </td>
+  <td><span class="moment-pill pill-purple">03 Mantener la claridad</span></td>
+  <td>
+    <div class="insight-tag">Social proof local y permanente</div>
+    <div class="insight-body">"Este producto se vende mucho en tu área." La validación comunitaria cercana genera más confianza que cualquier garantía técnica. El argumento más poderoso es el vecino satisfecho.</div>
+  </td>
+  <td>
+    <div class="apply-em">Activar el voz a voz vecinal:</div>
+    <div class="apply-text">"34 hogares en tu zona ya tienen este plan." En condominios cerrados de Cali esto es devastadoramente efectivo. Andrés Escobar generó 3 referidos espontáneos — sin ningún mecanismo formal detrás.</div>
+  </td>
+  <td>
+    <span class="impact-pill ip-purple">Adquisición gratuita de alta calidad</span>
+    <span class="impact-pill ip-purple">Refuerza percepción de valor</span>
+    <div class="evidence" style="margin-top:6px">Chats: Andrés Escobar (3 referidos), Carlos Varela (1 referido), Alejandro Tobón ("los vecinos están contentos")</div>
+  </td>
+</tr>
+
+<tr class="row" data-moment="m3">
+  <td>
+    <div class="ref-name">Spotify · Apps de consumo</div>
+    <div class="ref-industry">Streaming · Global</div>
+  </td>
+  <td><span class="moment-pill pill-purple">03 Mantener la claridad</span></td>
+  <td>
+    <div class="insight-tag">El valor visible mes a mes</div>
+    <div class="insight-body">El usuario free experimenta la limitación antes de pagar. El premium la elimina. La propuesta de valor se refuerza sola en cada uso. El usuario recuerda por qué eligió lo que eligió.</div>
+  </td>
+  <td>
+    <div class="apply-em">Factura + app como recordatorio de valor:</div>
+    <div class="apply-text">"Este mes tu sistema evitó 3 apagones. Tu AC funcionó 14 horas sin red. Ahorraste $85.000." La claridad de la decisión no se queda en el contrato — vive durante toda la suscripción.</div>
+  </td>
+  <td>
+    <span class="impact-pill ip-purple">Reduce churn</span>
+    <span class="impact-pill ip-purple">Activa renovación</span>
+    <div class="evidence" style="margin-top:6px">Andrés Escobar preguntó 2 veces por la app de monitoreo — es su herramienta de control post-instalación · Brief: "claridad que se mantenga viva en uso"</div>
+  </td>
+</tr>
+
+</tbody>
+</table>
+</div>
+</div>
+<script>
+function filter(m, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('tr.row').forEach(r => {
+    if (m === 'all' || r.dataset.moment === m) r.classList.remove('hidden');
+    else r.classList.add('hidden');
+  });
+}
+</script>
